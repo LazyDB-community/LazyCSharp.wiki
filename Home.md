@@ -16,3 +16,17 @@ Database db = new Database("youtproject.lazydb.com", 42600, delegate (Object s) 
     Console.WriteLine("Connection to your LazyDB server established!");
 });
 ```
+
+Once you initialized the database, you can use any command, here is an example of the login command :
+
+```c#
+callback.success = delegate (Newtonsoft.Json.Linq.JToken s) {
+    Console.WriteLine(s);
+};
+
+callback.fail = delegate (Newtonsoft.Json.Linq.JToken s) {
+    Console.WriteLine(s);
+};
+
+db.connect("email", "password", callback);
+```
